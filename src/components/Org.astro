@@ -1,0 +1,13 @@
+---
+interface Props {
+  logo: { src: string };
+}
+
+const { logo } = Astro.props;
+---
+
+<article class="item org">
+  {/* Empty alt: the organization's name is right next to it. */}
+  <img src={logo.src} alt="" width="44" height="44" />
+  <div><slot /></div>
+</article>

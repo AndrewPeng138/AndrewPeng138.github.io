@@ -1,17 +1,19 @@
 ---
-import { Image } from 'astro:assets';
+import coloradoCollege from '../assets/logos/colorado-college.png';
+import nyotta from '../assets/logos/nyotta.svg';
+import odin from '../assets/logos/odin.png';
+import Org from '../components/Org.astro';
 import Base from '../layouts/Base.astro';
-import screenshot from '../assets/movie-recommender.png';
 
 const description =
-  'Computer science and math student at Colorado College, graduating May 2027. Looking for new grad software engineering roles.';
+  'Computer science and mathematics student at Colorado College, graduating May 2027. Looking for new grad software engineering roles in backend, full-stack and AI/ML.';
 ---
 
 <Base title="Andrew Peng" description={description}>
   <main class="page">
     <header class="intro">
       <h1>Andrew Peng</h1>
-      <p class="lede">{description}</p>
+      <p class="lede">{description} I like working where I can take ownership of what I ship.</p>
       <ul class="links">
         <li><a href="/Andrew_Peng_Resume.pdf">Resume (PDF)</a></li>
         <li><a href="https://github.com/AndrewPeng138">GitHub</a></li>
@@ -20,113 +22,68 @@ const description =
       </ul>
     </header>
 
-    <section class="section" aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <div>
-        <article class="item">
-          <h3>Movie Recommender</h3>
-          <p>
-            Pick 3 to 10 films you like and get 30 suggestions, each with the reasons it was
-            picked. 20+ people have used it.
-          </p>
-          <p class="meta">Node.js, Express, HTML, CSS, Vercel. <span class="dates">Sep 2025 – Present</span></p>
-          <ul class="links">
-            <li><a href="/projects/movie-recommender/">How I built it</a></li>
-            <li><a href="https://movie-recommender-sigma-wine.vercel.app/">Live demo</a></li>
-            <li><a href="https://github.com/AndrewPeng138/movie_recommender">Code</a></li>
-          </ul>
-          <Image
-            class="shot"
-            src={screenshot}
-            alt="Movie Recommender results: film posters, each with a match score and the features it shares with the chosen films."
-            widths={[480, 720, 1080, 1440]}
-            sizes="(min-width: 60rem) 42rem, (min-width: 36rem) calc(100vw - 3rem), 180vw"
-            loading="eager"
-          />
-        </article>
-
-        <article class="item">
-          <h3>Avalanche Tap-Test</h3>
-          <p>
-            An app that measures how fast people tap in videos of extended column tests, a snow
-            stability test with three sets of 10 taps. It finds each tap from arm movement and from
-            sound, then reports beats per minute overall and for each set.
-          </p>
-          <p>
-            Built by a team of five. I owned the front end and built the pipeline that connects the
-            video and audio analysis to it.
-          </p>
-          <p class="meta">Python, Streamlit, RTMPose. <span class="dates">Nov 2026 – Present</span></p>
-        </article>
-
-        <article class="item">
-          <h3>Neural TSP</h3>
-          <p>
-            A class team project comparing search algorithms for the Traveling Salesman Problem. I
-            wrote the tabu search. The team also guided ant colony optimization with a neural
-            network, which cut its runtime by 22%.
-          </p>
-          <p class="meta">Python, NumPy, pandas, PyTorch. <span class="dates">Sep 2024 – Oct 2024</span></p>
-          <ul class="links">
-            <li><a href="https://github.com/AndrewPeng138/neural_tsp">Code and results</a></li>
-          </ul>
-        </article>
-
-        <article class="item">
-          <h3>Tower Edufense</h3>
-          <p>
-            A tower defense game with school quiz questions and saved games, built by a team of
-            four. 30+ people playtested it.
-          </p>
-          <p>
-            I built much of the core game logic, including enemy pathfinding, movement and waves,
-            and fixed bugs in the map.
-          </p>
-          <p class="meta">Java, Swing, SQL. <span class="dates">Aug 2024 – Sep 2024</span></p>
-        </article>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="experience">
       <h2 id="experience">Experience</h2>
       <div>
-        <article class="item">
+        <Org logo={nyotta}>
           <h3>Nyotta AI</h3>
           <p class="meta">Software Engineer Intern. <span class="dates">Jul 2026 – Present</span>, remote</p>
           <p>
             I built a self-serve tool that checks bills of materials against specs, and another
             that compares revisions of a drawing.
           </p>
-        </article>
+        </Org>
 
-        <article class="item">
+        <Org logo={odin}>
           <h3>Odin Aerotech</h3>
           <p class="meta">Software Engineer Intern. <span class="dates">May 2026 – Jul 2026</span>, Cerritos, CA</p>
           <p>
             I built two full-stack web apps with Next.js: one for managing audits and one for
             tracking tickets and time.
           </p>
-        </article>
+        </Org>
 
-        <article class="item">
+        <Org logo={coloradoCollege}>
           <h3>Colorado College</h3>
-          <p class="meta">Math and Computer Science Teaching Assistant. <span class="dates">Nov 2024 – Present</span></p>
+          <p class="meta">Undergraduate Researcher. <span class="dates">Jun 2025 – Aug 2025</span></p>
+          <p>
+            I built and trained neural networks to predict the surfaces of amino acids, and built the
+            pipeline that prepared the protein data.
+          </p>
+          <p class="meta role">Math and Computer Science Teaching Assistant. <span class="dates">Nov 2024 – Present</span></p>
           <p>
             I grade assignments, quizzes and exams, give students feedback, and work with
             professors on grading rubrics.
           </p>
-        </article>
+        </Org>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="about">
-      <h2 id="about">About</h2>
+    <section class="section" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
       <div class="item">
         <p>
-          I study computer science and math at Colorado College in Colorado Springs. When I'm not
-          coding, you can find me running, skiing, watching a movie, or trying out new restaurants to rate on Beli.
+          I also built a <a href="/projects/movie-recommender/">movie recommender</a> that explains
+          its picks, and helped build an app that times the taps in snow stability test videos.{' '}
+          <a href="/projects/">See all projects</a>.
         </p>
       </div>
+    </section>
+
+    <section class="section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <Org logo={coloradoCollege}>
+        <h3>Colorado College</h3>
+        <p class="meta">BA in Computer Science, BA in Mathematics. <span class="dates">Aug 2023 – May 2027</span></p>
+        <p>
+          3.97 GPA. Dean's List (2023–2026). On track to graduate with distinction in both majors.
+        </p>
+        <p>
+          Euclid Scholarship (2024 and 2025), a merit award for students in math and computer
+          science.
+        </p>
+        <p>Thomas Post Rawles Prize, for the top score in a campus-wide math competition.</p>
+      </Org>
     </section>
   </main>
 </Base>

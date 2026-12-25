@@ -1,0 +1,120 @@
+---
+import { getSecret } from 'astro:env/server';
+import Posters from '../components/Posters.astro';
+import Base from '../layouts/Base.astro';
+import { milesThisYear } from '../lib/garmin';
+import { recentlyWatched } from '../lib/letterboxd';
+
+const letterboxd = 'andrewman138';
+const [recent, running] = await Promise.all([
+  recentlyWatched(letterboxd, 4),
+  milesThisYear(getSecret('GARMIN_PERSONAL_API_KEY')),
+]);
+
+const topFour = [
+  {
+    title: 'City of God',
+    note: 2002,
+    url: 'https://letterboxd.com/film/city-of-god/',
+    poster: 'https://a.ltrbxd.com/resized/film-poster/5/1/5/2/3/51523-city-of-god-0-300-0-450-crop.jpg?v=7517ea94ce',
+  },
+  {
+    title: 'La La Land',
+    note: 2016,
+    url: 'https://letterboxd.com/film/la-la-land/',
+    poster: 'https://a.ltrbxd.com/resized/film-poster/2/4/0/3/4/4/240344-la-la-land-0-300-0-450-crop.jpg?v=053670ff84',
+  },
+  {
+    title: "Schindler's List",
+    note: 1993,
+    url: 'https://letterboxd.com/film/schindlers-list/',
+    poster: 'https://a.ltrbxd.com/resized/sm/upload/bz/1x/em/jr/yPisjyLweCl1tbgwgtzBCNCBle-0-300-0-450-crop.jpg?v=ca5215c5a9',
+  },
+  {
+    title: 'Gladiator',
+    note: 2000,
+    url: 'https://letterboxd.com/film/gladiator-2000/',
+    poster: 'https://a.ltrbxd.com/resized/film-poster/5/1/9/5/2/51952-gladiator-2000-0-300-0-450-crop.jpg?v=0071a74571',
+  },
+];
+
+const restaurants = [
+  { name: 'The Buffet at Wynn', city: 'Las Vegas' },
+  { name: 'A Slice of New York', city: 'San Jose' },
+  { name: 'Tacos Los Cholos', city: 'Huntington Beach' },
+  { name: 'Q39', city: 'Kansas City' },
+];
+
+const watchedOn = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<Base
+  title="About | Andrew Peng"
+  description="Andrew Peng studies computer science and math at Colorado College. Outside of coding: running, skiing, movies and food."
+>
+  <main class="page article">
+    <h1>About me</h1>
+    <div class="prose">
+      <p>
+        I study computer science and mathematics at Colorado College in Colorado Springs. When I'm not
+        coding, you can find me running, skiing, golfing, playing pool, watching a movie, or trying out new restaurants.
+      </p>
+
+      <h2>Running</h2>
+      <p>I run Division 3 Cross Country and Track & Field at Colorado College.</p>
+      <p>
+        I mainly run the 800m, but I sometimes dabble in the 400m and 1500m. I love the 4x400m relay
+        as well.{' '}
+        {running && `This year, I've run ${running.miles.toLocaleString('en-US')} miles so far. `}
+        For more details about my training, check out my <a href="https://www.strava.com/athletes/46664459">Strava</a>.
+      </p>
+      <p>
+        My current shoe rotation is all Nike: the Vomero Plus for easy runs, the Vaporfly 3 for
+        workouts and the Victory 2 for racing. Other favorites are the Garmin Forerunner
+        255 Music, Shokz OpenMove headphones, Goodr sunglasses,
+        Nuun Sport tablets, Bicarb 3.0, applesauce, Welch's Fruit Snacks and Nerds Gummy Clusters.
+      </p>
+
+      <h2>Skiing</h2>
+      <p>
+        I love to ski, especially in the park. This season I really want to learn to 360. My skis are Atomic Bent 100s in a 172. Some of my
+        favorite resorts are Palisades Tahoe, Winter Park, Copper Mountain and Arapahoe Basin.
+      </p>
+
+      <h2>Movies</h2>
+      <p>
+        I built a <a href="/projects/movie-recommender/">movie recommender</a> that suggests films
+        based on a few you like. I log (and occasionally review) what I watch on{' '}
+        <a href={`https://letterboxd.com/${letterboxd}/`}>Letterboxd</a>.
+      </p>
+      <h3>Top four films</h3>
+      <Posters films={topFour} />
+      {
+        recent.length > 0 && (
+          <>
+            <h3>Recently watched</h3>
+            <Posters films={recent.map((film) => ({ ...film, note: watchedOn(film.watched) }))} />
+          </>
+        )
+      }
+
+      <h2>Food</h2>
+      <p>I'm a huge foodie and I rate the restaurants I try on Beli. You can add me there at andrewman138.</p>
+      <h3>Top four restaurants</h3>
+      <ul class="plain">
+        {
+          restaurants.map(({ name, city }) => (
+            <li>
+              {name} <span class="meta">{city}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+</Base>

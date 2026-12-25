@@ -1,9 +1,9 @@
 :root {
   color-scheme: light dark;
-  --bg: #fafbfb;
-  --text: #17211e;
-  --muted: #55625d;
-  --line: #d9dfdc;
+  --bg: #f5f1e8;
+  --text: #24282b;
+  --muted: #595d5f;
+  --line: #dcd5c6;
   --link: #1c5f4b;
   --todo-bg: #ffe9a8;
   --todo-text: #4a3500;
@@ -11,10 +11,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121716;
-    --text: #e3e9e6;
-    --muted: #a0ada8;
-    --line: #2c3532;
+    --bg: #1c2127;
+    --text: #e4e7ea;
+    --muted: #a5adb6;
+    --line: #353c45;
     --link: #86cdb1;
     --todo-bg: #4d3c0a;
     --todo-text: #ffe9a8;
@@ -28,6 +28,8 @@
 }
 
 html {
+  /* Keeps focused links from hiding under the sticky bar. */
+  scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -76,7 +78,43 @@ img {
 .page {
   max-width: 56rem;
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 5rem;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0 1.25rem;
+  /* Full-width bar, with its links lined up with the page content. */
+  padding: 0.25rem max(1.5rem, calc((100% - 56rem) / 2 + 1.5rem));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav a {
+  padding: 0.55rem 0;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  text-decoration: underline;
+}
+
+.site-nav .home {
+  margin-right: auto;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* No room for the name on the narrowest phones. */
+@media (max-width: 22.4rem) {
+  .site-nav .home {
+    display: none;
+  }
 }
 
 .lede {
@@ -143,13 +181,28 @@ img {
   margin-top: 2rem;
 }
 
-.item h3 {
+.item :is(h2, h3) {
   font-size: 1.25rem;
 }
 
 .item p {
   max-width: 38rem;
   margin-top: 0.25rem;
+}
+
+.org {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1rem;
+}
+
+/* White tile, so dark logos stay visible in dark mode. */
+.org > img {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 /* On phones, show only the first two films so the text is readable. */
@@ -176,6 +229,10 @@ img {
   margin-top: 0.75rem;
 }
 
+.item .role {
+  margin-top: 1rem;
+}
+
 @media (min-width: 48rem) {
   .section {
     display: grid;
@@ -186,18 +243,21 @@ img {
 
 /* Project pages */
 
-.article {
-  max-width: 44rem;
-  padding-top: 2.5rem;
+.article > * {
+  max-width: 41rem;
 }
 
 .article h1 {
   font-size: clamp(2rem, 6vw, 2.75rem);
   letter-spacing: -0.02em;
-  margin: 1.5rem 0 0.75rem;
+  margin: 0 0 0.75rem;
 }
 
-.article .meta {
+.article > h1 + .item {
+  margin-top: 1.75rem;
+}
+
+.article > header .meta {
   margin: 1rem 0 0.25rem;
 }
 
@@ -236,6 +296,59 @@ img {
 
 .prose li + li {
   margin-top: 0.4rem;
+}
+
+.prose h3 {
+  font-size: 1.0625rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.prose .plain,
+.prose .posters {
+  padding: 0;
+  list-style: none;
+}
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.5rem, 2.5vw, 1rem);
+}
+
+.prose .posters li {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(0.75rem, 3.2vw, 0.9375rem);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.posters a {
+  display: block;
+}
+
+.posters .meta {
+  font-size: inherit;
+}
+
+/* Holds the space if a poster doesn't load. */
+.poster {
+  display: block;
+  aspect-ratio: 2 / 3;
+  margin-bottom: 0.4rem;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 4px;
+}
+
+.prose .poster img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .prose table {

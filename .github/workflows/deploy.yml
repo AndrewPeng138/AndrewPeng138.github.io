@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild daily to refresh the running miles and recently watched films on the About page.
+  schedule:
+    - cron: '17 11 * * *'
 
 permissions:
   contents: read
@@ -25,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
       - name: Stop if a page still has a TODO
         run: |
           if grep -rl --include='*.html' 'TODO' dist; then

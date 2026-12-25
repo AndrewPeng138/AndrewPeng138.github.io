@@ -1,0 +1,24 @@
+---
+interface Props {
+  films: { title: string; note: string | number; url: string; poster?: string }[];
+}
+
+const { films } = Astro.props;
+---
+
+<ul class="posters">
+  {
+    films.map(({ title, note, url, poster }) => (
+      <li>
+        <a href={url}>
+          <span class="poster">
+            {/* Empty alt: the title is right below, in the same link. */}
+            {poster && <img src={poster} alt="" width="300" height="450" loading="lazy" />}
+          </span>
+          {title}
+        </a>
+        <span class="meta">{note}</span>
+      </li>
+    ))
+  }
+</ul>

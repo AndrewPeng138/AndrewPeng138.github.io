@@ -9,6 +9,13 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'About', href: '/about/' },
+];
 ---
 
 <!doctype html>
@@ -27,6 +34,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
   </head>
   <body>
+    <nav class="site-nav" aria-label="Main">
+      <a class="home" href="/">Andrew Peng</a>
+      {
+        nav.map(({ label, href }) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
     <slot />
   </body>
 </html>

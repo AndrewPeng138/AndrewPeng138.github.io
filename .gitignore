@@ -1,0 +1,17 @@
+# Private
+CLAUDE.md
+.claude/
+drafts/
+.env
+.env.*
+# Original resume has a phone number. Only a redacted copy may go in public/.
+/*.pdf
+
+# Build
+node_modules/
+dist/
+.astro/
+
+# OS
+.DS_Store
+Thumbs.db

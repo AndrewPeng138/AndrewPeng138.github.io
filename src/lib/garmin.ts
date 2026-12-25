@@ -5,6 +5,7 @@ const API = 'https://personal.connectapi.garmin.com';
 const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
 const METERS_PER_MILE = 1609.344;
+const RETRY_DELAYS = [3_000, 15_000, 30_000]; // milliseconds
 
 interface Activity {
   activityId: number;
@@ -13,13 +14,24 @@ interface Activity {
 }
 
 async function request(path: string, authorization: string, method = 'GET'): Promise<Response> {
-  const response = await fetch(API + path, {
-    method,
-    headers: { Authorization: authorization },
-    signal: AbortSignal.timeout(20_000),
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status} from ${path.split('?')[0]}`);
-  return response;
+  for (let attempt = 0; ; attempt++) {
+    let problem: string;
+    try {
+      const response = await fetch(API + path, {
+        method,
+        headers: { Authorization: authorization },
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (response.ok) return response;
+      problem = `HTTP ${response.status}`;
+      // A bad key or request won't fix itself, so only retry when Garmin is busy or down.
+      if (response.status < 500 && response.status !== 429) attempt = RETRY_DELAYS.length;
+    } catch (error) {
+      problem = String(error);
+    }
+    if (attempt >= RETRY_DELAYS.length) throw new Error(`${problem} from ${path.split('?')[0]}`);
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS[attempt]));
+  }
 }
 
 async function runsIn(year: string, apiKey: string): Promise<Activity[]> {
